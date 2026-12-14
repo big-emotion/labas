@@ -1,6 +1,6 @@
 # Là-bas — static Astro site served by nginx behind the host-level Traefik (see docs/deploy.md).
 
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -21,7 +21,7 @@ RUN npm run build && npm run build:server
 
 # The mail service (src/server/subscribe.ts), bundled with the site's data into one file.
 # Built with --target subscribe; the default target below stays the static site.
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS subscribe
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS subscribe
 WORKDIR /app
 COPY --from=build /app/dist-server/subscribe.mjs ./
 USER node
